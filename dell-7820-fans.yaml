@@ -1,0 +1,32 @@
+# Settings for "dell_7820_fan_tools auto". Restart auto after changing them.
+# /etc/dell-7820-fans.yaml is used if it exists, otherwise the copy next to the
+# program. Keep your own settings in /etc: update.sh replaces this copy.
+
+fans: [cpu, rear]       # any of cpu, rear, sys0, sys1, sys2, or sys for all three
+
+# System fans in no rule are left to the BIOS. sys1 and sys2 blow at the CPUs: to
+# speed them up when the CPUs are hot, use fans: [cpu, rear, sys1, sys2] above.
+
+# Hottest CPU at or above this temperature (C): use above_profile
+above: 85
+above_profile: high     # medium, high or bios
+above_delay: 15         # seconds it must stay that hot first (0-300), to ignore spikes
+
+# Hottest CPU at or below this temperature (C): use below_profile
+below: 70
+below_profile: bios     # low, medium, high or bios
+
+# The same for one GPU. Remove this section to ignore the GPU.
+gpu:
+  index: 0              # GPU number in nvidia-smi
+  fans: [sys0, rear]    # sys0 blows at the PCIe cards
+  above: 80
+  above_profile: high
+  above_delay: 15
+  below: 65
+  below_profile: bios
+
+# Temperatures can be 20-95, and above must be higher than below.
+# If both rules cover a fan, the hot one wins.
+# Between the two temperatures, the fans keep the profile they have.
+# bios needs the driver option fan_max=3.
